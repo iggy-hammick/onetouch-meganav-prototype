@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneTouch sitemap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Static sitemap. Same rules as the nav: Inter, straight edges, pared back, OneTouch purple #5a3fe0.
+   Mirrors the menu content in script-alt.js; update both together. */
+:root{--ink:#111114;--mute:#6b6b76;--line:#e6e6ea;--rule:#c9c9d0;--bg:#f5f5f6;--ot:#5a3fe0;--edge:64px;--col:300px;--gap:64px}
+@media(max-width:900px){:root{--edge:max(3vw,16px)}}
+*{box-sizing:border-box;border-radius:0;min-width:0}
+body{width:max-content;min-width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ot);outline-offset:2px}
+
+.top,.bar2{position:sticky;left:0;width:100vw}
+.top{padding:48px var(--edge) 0;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px}
+.top .logo img{height:32px;display:block}
+.top h1{grid-column:3;margin:0;font-size:28px;font-weight:600;letter-spacing:-.02em}
+.bar2{padding:28px var(--edge) 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.seg{display:flex;border:1px solid var(--rule);background:#fff}
+.seg button{height:40px;padding:0 18px;font-weight:500;font-size:14px}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-selected=true]{background:var(--ot);color:#fff}
+.back{font-size:14px;color:var(--mute)}
+.back:hover{color:var(--ot)}
+
+.frame{width:max-content;min-width:calc(100% - 2 * var(--edge));margin:0 var(--edge) 64px;border:1px dashed var(--rule);background:#fff;padding:48px max(3vw,24px) 56px}
+.zone{margin:40px 0 10px;font-size:13px;color:var(--mute)}
+.dash{border:1px dashed var(--rule);padding:0 24px 28px}
+
+/* Page icons */
+.pg{display:block;fill:#fff;stroke:var(--ink);stroke-width:1.2;stroke-linejoin:miter}
+.node{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;font-weight:500;position:relative}
+.node .pg{width:44px;height:56px}
+.node small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.node.cta .pg{stroke:var(--ot)}
+
+/* Tier 1: home centred, utility pages right */
+.tier1{display:grid;grid-template-columns:1fr auto 1fr;align-items:end}
+.tier1 .home{grid-column:2}
+.tier1 .util{grid-column:3;justify-self:end;display:flex;gap:40px}
+.vline{width:1px;height:40px;background:var(--rule);margin:16px auto 0}
+
+/* Top navigation row */
+.navrow{display:grid;grid-template-columns:repeat(5,var(--col));column-gap:var(--gap);justify-content:center;position:relative;padding-top:32px;margin-top:24px}
+.navrow::before{content:"";position:absolute;top:0;left:calc(50% - 2 * (var(--col) + var(--gap)));right:calc(50% - 2 * (var(--col) + var(--gap)));border-top:1px solid var(--rule)}
+.navrow::after{content:"";position:absolute;top:-96px;left:50%;height:96px;border-left:1px solid var(--rule)}
+.navrow .node::before{content:"";position:absolute;top:-32px;left:50%;height:20px;border-left:1px solid var(--rule)}
+
+/* Branches under each nav item */
+.branches{display:grid;grid-template-columns:repeat(5,var(--col));column-gap:var(--gap);justify-content:center;padding:0 24px}
+.branch{position:relative}
+.branch.has::before{content:"";position:absolute;top:-28px;left:50%;height:52px;border-left:1px solid var(--rule)}
+.bg{border-top:1px solid var(--rule);margin-top:24px;padding-top:14px}
+.bg+.bg{margin-top:28px}
+.bg h3{margin:0 0 8px;font-size:12px;font-weight:600;color:var(--mute)}
+.bg h4{margin:12px 0 4px;font-size:12px;font-weight:500;color:var(--mute)}
+/* Adult care / Children’s care groups sit in their own boxes */
+.bg.box{border:1px solid var(--rule);padding:16px 20px 18px}
+.bg.box>h3{margin:0 0 4px;font-size:14px;font-weight:600;color:var(--ink)}
+.bg.box h4:first-of-type{margin-top:8px}
+
+/* Tree list of pages */
+.tree{list-style:none;margin:0;padding:0}
+.tree li{position:relative;padding:4px 0 4px 22px}
+.tree li::before{content:"";position:absolute;left:6px;top:0;bottom:0;border-left:1px solid var(--line)}
+.tree li:last-child::before{bottom:auto;height:15px}
+.tree li::after{content:"";position:absolute;left:6px;top:15px;width:10px;border-top:1px solid var(--line)}
+.tree .row{display:flex;align-items:flex-start;gap:8px}
+.tree .pg{width:12px;height:15px;flex:none;margin-top:2px;stroke-width:1.4}
+.tree .tree{margin-top:2px}
+.tree em{font-style:normal;color:var(--mute);font-size:12px}
+
+/* Additional pages */
+.extra{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:36px 16px;padding-top:32px}
+.extra .node{font-weight:400}
+
+.legend{display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend .pg{width:14px;height:18px}
+
+.soon{padding:96px 24px;text-align:center;color:var(--mute)}
+.soon b{display:block;color:var(--ink);font-size:20px;font-weight:600;margin-bottom:6px}
+
+@media(max-width:600px){
+body{width:auto}
+.frame{width:auto;min-width:0}
+.navrow,.branches{column-gap:0;justify-content:stretch}
+.navrow{row-gap:32px}
+.navrow::before,.navrow::after,.navrow .node::before,.branch.has::before{display:none}
+.top{grid-template-columns:1fr}
+.top h1{grid-column:1;font-size:22px}
+.tier1{grid-template-columns:1fr;gap:32px;justify-items:center}
+.tier1 .home,.tier1 .util{grid-column:1;justify-self:center}
+.navrow,.branches{grid-template-columns:minmax(0,1fr)}
+.dash{padding:0 16px 24px}
+.branches{padding:0}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Single page -->
+    <symbol id="i-page" viewBox="0 0 44 56"><path d="M1 1h30l12 12v42H1z"/><path d="M31 1v12h12" fill="none"/></symbol>
+    <!-- Landing page (has child pages) -->
+    <symbol id="i-land" viewBox="0 0 44 56"><path d="M1 1h42v54H1z"/><path d="M1 5h42" fill="none"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <a class="logo" href="index-alt.html" aria-label="OneTouch navigation prototype"><img src="logo.svg" alt="OneTouch"></a>
+  <h1>Sitemap v1.0</h1>
+</header>
+<div class="bar2">
+  <div class="seg" role="tablist" aria-label="Country">
+    <button role="tab" id="t-uk" aria-controls="m-uk" aria-selected="true" data-c="uk">United Kingdom</button>
+    <button role="tab" id="t-ie" aria-controls="m-ie" aria-selected="false" data-c="ie">Ireland</button>
+    <button role="tab" id="t-au" aria-controls="m-au" aria-selected="false" data-c="au">Australia</button>
+  </div>
+  <a class="back" href="index-alt.html">← Back to navigation prototype</a>
+</div>
+
+<main class="frame">
+
+<!-- ===================== UNITED KINGDOM ===================== -->
+<section id="m-uk" role="tabpanel" aria-labelledby="t-uk">
+  <div class="tier1">
+    <div class="node home"><svg class="pg"><use href="#i-land"/></svg>Homepage</div>
+    <div class="util">
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Support<small>Top bar</small></div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Sign in</div>
+      <div class="node cta"><svg class="pg"><use href="#i-page"/></svg>Talk to us<small>Primary CTA</small></div>
+    </div>
+  </div>
+
+  <p class="zone">Top navigation</p>
+  <div class="dash">
+    <div class="navrow">
+      <div class="node"><svg class="pg"><use href="#i-land"/></svg>Who we help</div>
+      <div class="node"><svg class="pg"><use href="#i-land"/></svg>What we offer</div>
+      <div class="node"><svg class="pg"><use href="#i-land"/></svg>Why OneTouch?</div>
+      <div class="node"><svg class="pg"><use href="#i-land"/></svg>Resources</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Pricing</div>
+    </div>
+  </div>
+
+  <div class="branches">
+    <!-- Solutions -->
+    <div class="branch has">
+      <div class="bg box">
+        <h3>Adult care</h3>
+        <h4>By company size</h4>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Small agency</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Mid-market</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Enterprise</span></li>
+        </ul>
+        <h4>By need</h4>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Care planning</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Rostering &amp; scheduling</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Recruitment</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Training</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Compliance &amp; quality</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Business insights</span></li>
+        </ul>
+        <h4>By sector</h4>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Home care</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Reablement</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Complex care</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Supported living &amp; disability</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Live-in care</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Local authority</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Care homes</span></li>
+        </ul>
+      </div>
+      <div class="bg box">
+        <h3>Children’s care</h3>
+        <h4>By company size</h4>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Small agency</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Mid-market</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Enterprise</span></li>
+        </ul>
+        <h4>By need</h4>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Records &amp; daily logs</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Care &amp; placement plans</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Ofsted inspections</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Policies &amp; procedures</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Legislation updates</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Staff rotas</span></li>
+        </ul>
+        <h4>By sector</h4>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Children’s homes</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Supported accommodation (16+)</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Fostering &amp; adoption</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Local authorities</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Independent providers</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Multi-home groups</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Products -->
+    <div class="branch has">
+      <div class="bg box">
+        <h3>Adult care</h3>
+        <h4>Products</h4>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>OneTouch CMS</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Tri.x</span></li>
+        </ul>
+        <h4>Additional modules</h4>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Recruit</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Learn</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Insights</span></li>
+        </ul>
+        <h4>Top features</h4>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Care planning</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Scheduling &amp; rostering</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Digital care plans</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>eMAR &amp; medication</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>HR toolkit</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Invoicing &amp; payroll</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Compliance &amp; audits</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Carer mobile app &amp; family portal</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>CQC assessment module</span></li>
+        </ul>
+      </div>
+      <div class="bg box">
+        <h3>Children’s care</h3>
+        <h4>Products</h4>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Lief</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Tri.x</span></li>
+        </ul>
+        <h4>Top features</h4>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Care management</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Staff management</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Dashboard &amp; home facilities</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Legislation updates &amp; resource libraries</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Procedures &amp; practice guidance</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Why OneTouch -->
+    <div class="branch has">
+      <div class="bg">
+        <h3>Who we are</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Our mission</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Meet our people</span></li>
+        </ul>
+      </div>
+      <div class="bg">
+        <h3>What we do</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Our connected platform</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>AI in care</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Security</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Integrations hub</span></li>
+        </ul>
+      </div>
+      <div class="bg">
+        <h3>Working with us</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Comparison &amp; switching hub</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Customer stories</span></li>
+        </ul>
+      </div>
+      <div class="bg">
+        <h3>Callout</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>ROI calculator</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Resources -->
+    <div class="branch has">
+      <div class="bg">
+        <h3>Product resources</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Documentation</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Product updates</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Guides &amp; toolkits</span></li>
+        </ul>
+      </div>
+      <div class="bg">
+        <h3>Industry resources</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Whitepapers</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Events</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Webinars</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Blog</span></li>
+        </ul>
+      </div>
+      <div class="bg">
+        <h3>Callout</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Regulation &amp; compliance hub</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Pricing: no child pages -->
+    <div class="branch"></div>
+  </div>
+
+  <p class="zone">Footer and additional pages</p>
+  <div class="dash">
+    <div class="extra">
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Press &amp; media</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Careers</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Contact us</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Privacy policy</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Terms and conditions</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Cookie policy</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Acceptable use policy</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Data processing agreement</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Accessibility statement</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Modern slavery statement</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>System status</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Sitemap</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>404</div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><svg class="pg"><use href="#i-page"/></svg>Page</span>
+    <span><svg class="pg"><use href="#i-land"/></svg>Landing page with child pages</span>
+  </div>
+</section>
+
+<!-- ===================== IRELAND ===================== -->
+<section id="m-ie" role="tabpanel" aria-labelledby="t-ie" hidden>
+  <div class="tier1">
+    <div class="node home"><svg class="pg"><use href="#i-land"/></svg>Homepage</div>
+    <div class="util">
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Support<small>Top bar</small></div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Sign in</div>
+      <div class="node cta"><svg class="pg"><use href="#i-page"/></svg>Talk to us<small>Primary CTA</small></div>
+    </div>
+  </div>
+
+  <p class="zone">Top navigation</p>
+  <div class="dash">
+    <div class="navrow">
+      <div class="node"><svg class="pg"><use href="#i-land"/></svg>Who we help</div>
+      <div class="node"><svg class="pg"><use href="#i-land"/></svg>What we offer</div>
+      <div class="node"><svg class="pg"><use href="#i-land"/></svg>Why OneTouch?</div>
+      <div class="node"><svg class="pg"><use href="#i-land"/></svg>Resources</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Pricing</div>
+    </div>
+  </div>
+
+  <div class="branches">
+    <!-- Solutions (Ireland: adults only, no group heading) -->
+    <div class="branch has">
+      <div class="bg">
+        <h3>By company size</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Small agency</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Mid-market</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Enterprise</span></li>
+        </ul>
+      </div>
+      <div class="bg">
+        <h3>By need</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Care planning</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Rostering &amp; scheduling</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Recruitment</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Training</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Compliance &amp; quality</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Business insights</span></li>
+        </ul>
+      </div>
+      <div class="bg">
+        <h3>By sector</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Home support</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Complex care</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Supported living &amp; disability</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Live-in care</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>HSE-funded services</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Care homes</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Products (Ireland: adults only, no group heading) -->
+    <div class="branch has">
+      <div class="bg">
+        <h3>Products</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>OneTouch CMS</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Tri.x</span></li>
+        </ul>
+      </div>
+      <div class="bg">
+        <h3>Additional modules</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Recruit</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Learn</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Insights</span></li>
+        </ul>
+      </div>
+      <div class="bg">
+        <h3>Top features</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Scheduling &amp; rostering</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Digital care plans</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Medication management</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>HR toolkit</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Invoicing &amp; payroll</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Compliance &amp; audits</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Why OneTouch -->
+    <div class="branch has">
+      <div class="bg">
+        <h3>Who we are</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Our mission</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Meet our people</span></li>
+        </ul>
+      </div>
+      <div class="bg">
+        <h3>What we do</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Our connected platform</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>AI in care</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Security</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Integrations hub</span></li>
+        </ul>
+      </div>
+      <div class="bg">
+        <h3>Working with us</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Comparison &amp; switching hub</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Customer stories</span></li>
+        </ul>
+      </div>
+      <div class="bg">
+        <h3>Callout</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>ROI calculator</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Resources -->
+    <div class="branch has">
+      <div class="bg">
+        <h3>Product resources</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Documentation</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Product updates</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Guides &amp; toolkits</span></li>
+        </ul>
+      </div>
+      <div class="bg">
+        <h3>Industry resources</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Whitepapers</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Events</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Webinars</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Blog</span></li>
+        </ul>
+      </div>
+      <div class="bg">
+        <h3>Callout</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Regulation &amp; compliance hub</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Pricing: no child pages -->
+    <div class="branch"></div>
+  </div>
+
+  <p class="zone">Footer and additional pages</p>
+  <div class="dash">
+    <div class="extra">
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Press &amp; media</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Careers</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Contact us</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Privacy policy</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Terms and conditions</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Cookie policy</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Acceptable use policy</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Data processing agreement</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Accessibility statement</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Modern slavery statement</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>System status</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Sitemap</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>404</div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><svg class="pg"><use href="#i-page"/></svg>Page</span>
+    <span><svg class="pg"><use href="#i-land"/></svg>Landing page with child pages</span>
+  </div>
+</section>
+
+<!-- ===================== AUSTRALIA ===================== -->
+<section id="m-au" role="tabpanel" aria-labelledby="t-au" hidden>
+  <div class="tier1">
+    <div class="node home"><svg class="pg"><use href="#i-land"/></svg>Homepage</div>
+    <div class="util">
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Support<small>Top bar</small></div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Sign in</div>
+      <div class="node cta"><svg class="pg"><use href="#i-page"/></svg>Talk to us<small>Primary CTA</small></div>
+    </div>
+  </div>
+
+  <p class="zone">Top navigation</p>
+  <div class="dash">
+    <div class="navrow">
+      <div class="node"><svg class="pg"><use href="#i-land"/></svg>Who we help</div>
+      <div class="node"><svg class="pg"><use href="#i-land"/></svg>What we offer</div>
+      <div class="node"><svg class="pg"><use href="#i-land"/></svg>Why OneTouch?</div>
+      <div class="node"><svg class="pg"><use href="#i-land"/></svg>Resources</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Pricing</div>
+    </div>
+  </div>
+
+  <div class="branches">
+    <!-- Solutions (Australia: adults only, no group heading) -->
+    <div class="branch has">
+      <div class="bg">
+        <h3>By company size</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Small agency</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Mid-market</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Enterprise</span></li>
+        </ul>
+      </div>
+      <div class="bg">
+        <h3>By need</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Care planning</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Rostering &amp; scheduling</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Recruitment</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Training</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Compliance &amp; quality</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Business insights</span></li>
+        </ul>
+      </div>
+      <div class="bg">
+        <h3>By sector</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Home care &amp; Support at Home</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>CHSP providers</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Disability &amp; NDIS</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Complex care</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Aged care</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Community services</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Care homes</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Products (Australia: adults only, no group heading) -->
+    <div class="branch has">
+      <div class="bg">
+        <h3>Products</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>OneTouch CMS</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Tri.x</span></li>
+        </ul>
+      </div>
+      <div class="bg">
+        <h3>Additional modules</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Recruit</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Learn</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Insights</span></li>
+        </ul>
+      </div>
+      <div class="bg">
+        <h3>Top features</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Rostering</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Digital care plans</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Medication management</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>HR toolkit</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Invoicing &amp; payroll</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Compliance &amp; audits</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Why OneTouch -->
+    <div class="branch has">
+      <div class="bg">
+        <h3>Who we are</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Our mission</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Meet our people</span></li>
+        </ul>
+      </div>
+      <div class="bg">
+        <h3>What we do</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Our connected platform</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>AI in care</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Security</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Integrations hub</span></li>
+        </ul>
+      </div>
+      <div class="bg">
+        <h3>Working with us</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Comparison &amp; switching hub</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Customer stories</span></li>
+        </ul>
+      </div>
+      <div class="bg">
+        <h3>Callout</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>ROI calculator</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Resources -->
+    <div class="branch has">
+      <div class="bg">
+        <h3>Product resources</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Documentation</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Product updates</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Guides &amp; toolkits</span></li>
+        </ul>
+      </div>
+      <div class="bg">
+        <h3>Industry resources</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Whitepapers</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Events</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Webinars</span></li>
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Blog</span></li>
+        </ul>
+      </div>
+      <div class="bg">
+        <h3>Callout</h3>
+        <ul class="tree">
+          <li><span class="row"><svg class="pg"><use href="#i-page"/></svg>Regulation &amp; compliance hub</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Pricing: no child pages -->
+    <div class="branch"></div>
+  </div>
+
+  <p class="zone">Footer and additional pages</p>
+  <div class="dash">
+    <div class="extra">
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Press &amp; media</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Careers</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Contact us</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Privacy policy</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Terms and conditions</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Cookie policy</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Acceptable use policy</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Data processing agreement</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Accessibility statement</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Modern slavery statement</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>System status</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>Sitemap</div>
+      <div class="node"><svg class="pg"><use href="#i-page"/></svg>404</div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span><svg class="pg"><use href="#i-page"/></svg>Page</span>
+    <span><svg class="pg"><use href="#i-land"/></svg>Landing page with child pages</span>
+  </div>
+</section>
+
+</main>
+
+<script>
+// Country toggle; the URL hash (#uk, #ie, #au) picks the starting tab so the nav's footer link can deep-link.
+{
+const tabs=[...document.querySelectorAll(".seg button")];
+const show=c=>{
+  if(!["uk","ie","au"].includes(c))c="uk";
+  tabs.forEach(t=>{const on=t.dataset.c===c;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;document.getElementById("m-"+t.dataset.c).hidden=!on});
+};
+tabs.forEach(t=>t.addEventListener("click",()=>{show(t.dataset.c);history.replaceState(null,"","#"+t.dataset.c)}));
+document.querySelector(".seg").addEventListener("keydown",e=>{
+  if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;
+  const i=tabs.findIndex(t=>t.getAttribute("aria-selected")==="true"),n=tabs[(i+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length];
+  n.click();n.focus();
+});
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>

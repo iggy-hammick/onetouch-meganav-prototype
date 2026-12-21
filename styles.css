@@ -1,0 +1,179 @@
+/* VOICE work: a pared-back website header prototype
+   IDEA the live site header, nothing else on the page
+   PICTURE the nav itself, dropdowns opening over a blank page
+   COLOUR white, near-black ink, grey rules, OneTouch purple for the CTA and active state
+   TYPE Inter throughout, straight lines, no rounded corners
+   LAYOUT logo left with dropdowns sitting next to it; top bar: Support, country selector, Sign in; main bar right: Talk to us; burger menu below 1240px */
+:root{color-scheme:light;--ink:#111114;--mute:#6b6b76;--line:#e6e6ea;--soft:#f6f6f8;--ot:#5a3fe0;--otd:#4630c0;--edge:40px;--gut:20px} /* layout grid: 12 columns, 20px gutters, 40px margins (press G to show it) */
+@media(max-width:900px){:root{--edge:max(3vw,16px)}}
+*{box-sizing:border-box;min-width:0;border-radius:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ot);outline-offset:2px}
+header{position:relative;z-index:10;background:#fff}
+/* Top bar: Support, country selector, Sign in */
+.topbar{height:36px;padding:0 var(--edge);display:flex;justify-content:flex-end;align-items:center;gap:4px;background:var(--soft);border-bottom:1px solid var(--line);font-size:13px}
+.ulink{font-size:13px;font-weight:500;padding:0 10px;height:36px;display:flex;align-items:center;white-space:nowrap}
+.topbar .ulink{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.ulink:hover{color:var(--ot)}
+/* Divider lines between top-bar items: 10% between Sign in and Support, 40% before the country selector */
+.sep{width:1px;height:14px;background:var(--ink)}
+.sep.s10{opacity:.1}
+.sep.s40{opacity:.4}
+.signin{display:flex;align-items:center;color:var(--mute);white-space:nowrap}
+.signin .ulink{padding:0 10px 0 6px;color:var(--ink)}
+.signin .ulink:hover{color:var(--ot)}
+@media(max-width:420px){.signin .ask{display:none}}
+/* Equal side columns keep the menu centred on the page; when space is tight the menu shifts left rather than overlapping */
+.bar{height:72px;padding:0 var(--edge);display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:21px;letter-spacing:-.03em;justify-self:start}
+.logo .lg{height:32px;width:auto;display:block}
+.menu{display:flex;height:72px;justify-self:center}
+.menu>button,.menu>a{height:72px;padding:0 18px;display:flex;align-items:center;gap:7px;font-weight:500;font-size:15px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.menu>button:hover,.menu>a:hover{color:var(--ot)}
+.menu>button[aria-expanded=true]{color:var(--ot)}
+.chev{width:9px;height:9px;transition:transform .18s}
+[aria-expanded=true] .chev{transform:rotate(180deg)}
+.right{display:flex;align-items:center;gap:8px;justify-self:end}
+.cta,.sec,.menu>button,.menu>a{white-space:nowrap}
+.cta{height:42px;padding:0 22px;background:var(--ot);color:#fff;font-weight:600;display:flex;align-items:center}
+.cta:hover{background:var(--otd)}
+.sec{height:42px;padding:0 18px;border:1px solid var(--line);font-weight:600;display:flex;align-items:center}
+.sec:hover{border-color:var(--ink)}
+.cc{position:relative}
+.ccbtn{height:36px;padding:0 10px;display:flex;align-items:center;gap:8px;font-weight:500;font-size:13px}
+.ccbtn:hover,.ccbtn[aria-expanded=true]{background:#ebebef}
+.flag{width:20px;height:10px;display:block;outline:1px solid rgba(0,0,0,.08)}
+.cclist{position:absolute;right:0;top:calc(100% + 1px);width:240px;z-index:20;background:#fff;border:1px solid var(--line);box-shadow:0 12px 24px rgba(17,17,20,.08);padding:6px 0;display:none}
+.cclist.on{display:block}
+.cclist button{width:100%;display:flex;align-items:center;gap:12px;padding:11px 16px;text-align:left;min-height:44px}
+.cclist button:hover{background:var(--soft)}
+.cclist button span{flex:1}
+.cclist button[aria-current=true]{font-weight:600}
+.cclist .tick{width:12px;height:12px;visibility:hidden;color:var(--ot)}
+.cclist button[aria-current=true] .tick{visibility:visible}
+.panel{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 20px 30px -20px rgba(17,17,20,.12);display:none}
+.panel.on{display:block;animation:in .16s ease-out}
+.panel.na{animation:none}
+@keyframes in{from{opacity:0;transform:translateY(-4px)}}
+.inner{padding:36px var(--edge) 40px;display:grid;gap:40px var(--gut)} /* equal columns with grid gutters, so they land on the 12-column grid */
+.c2{grid-template-columns:repeat(2,minmax(0,340px))}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g10{grid-template-columns:repeat(12,minmax(0,1fr))}
+.g10>.col,.g10>.feat{grid-column:span 3}
+.g10>.col:first-child{grid-column:1 / span 6;padding-right:80px} /* 80px breathing room on the right of the product list only */
+/* Audience tabs (UK Solutions and Products): grey rail of stacked tabs on the left, columns on the right */
+.tb{grid-template-columns:calc(var(--edge) + 240px) minmax(0,1fr);gap:0;padding:0 var(--edge) 0 0}
+.trail{background:var(--soft);padding:36px 24px 40px var(--edge);display:flex;flex-direction:column;gap:4px}
+.trail button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:0 16px;font-weight:600;font-size:15px;text-align:left}
+.trail button:hover{color:var(--ot)}
+.trail button[aria-selected=true]{background:var(--ot);color:#fff}
+.trail .chev{transform:rotate(-90deg);visibility:hidden}
+.trail button[aria-selected=true] .chev{visibility:visible}
+.tpane{padding:36px 0 40px 48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;align-content:start}
+.col h3{margin:0 0 14px;font-size:12px;font-weight:600;color:var(--mute);padding-bottom:10px;border-bottom:1px solid var(--line)}
+.col ul{list-style:none;margin:0;padding:0}
+/* "hb" and the Platform/Products blocks: eyebrow headings (capitals, small, letter-spaced, black, bold) */
+.col.hb h3,.col.plat h3{font-size:12px;line-height:1.4;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink)}
+.col li a{display:block;padding:6px 0;font-size:15px}
+.col li a:hover{color:var(--ot)}
+.col li a small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+.col li a.big{font-weight:600}
+/* Product rows with an icon tile */
+.col li a.ia{display:flex;align-items:flex-start;gap:12px}
+.col li a.big.ia{padding:8px 0}
+.ib{flex:none;width:32px;height:32px;background:#efecfd;color:var(--ot);display:flex;align-items:center;justify-content:center}
+.tx{display:block}
+.ib-m{background:none;border:1px solid #cfc5f8}
+.ib-m .icb{width:20px;height:20px;stroke-width:1.2}
+/* In-list label, e.g. the add-ons heading under the core products */
+.col li.lh{margin:12px 0 4px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;font-weight:600;color:var(--mute)}
+.icb{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:square;stroke-linejoin:miter;display:block}
+/* Product list (Platform / Products in the UK care dropdowns): full-width rows, icon + name + description, lines between */
+.plist{list-style:none;margin:0;padding:0}
+.pl+.pl{border-top:1px solid #f0f0f3}          /* faint line between OneTouch CMS and the modules */
+.pl+.pl.pl-strong{border-top-color:#c9c9d1}    /* stronger line above Tri.x */
+.col .plist .pl a{display:flex;align-items:center;gap:14px;padding:12px 0}
+.pl a:hover b{color:var(--ot)}
+.pl b{display:block;font-weight:600;font-size:15px}
+.pl small{display:block;font-size:13px;color:var(--mute)}
+.col .plist .pl-big a{padding:16px 0}
+/* Row just above the stronger line (Insights): extra bottom padding so the gap from its icon to the line matches the gap from the line to the Tri.x icon */
+.col .plist .pl:not(.pl-big):has(+ .pl-strong) a{padding-bottom:19px}
+.pl-big b{font-size:18px}
+.pl-big small{font-size:14px}
+.feat{display:block;background:var(--soft);border:1px solid var(--line)}
+.feat i{display:block;aspect-ratio:16/8;background:repeating-linear-gradient(135deg,#ececf0 0 1px,transparent 1px 12px)}
+.feat div{padding:14px 16px}
+.feat b{display:block;font-weight:600}
+.feat span{font-size:13px;color:var(--mute)}
+.feat:hover b{color:var(--ot)}
+.burger{display:none;width:44px;height:42px;border:1px solid var(--line);align-items:center;justify-content:center}
+.burger svg{width:18px;height:18px}
+.mob{display:none}
+.shade{position:fixed;inset:109px 0 0;background:rgba(17,17,20,.04);display:none;z-index:5}
+.shade.on{display:block}
+body{display:flex;flex-direction:column;min-height:100%}
+.foot{margin-top:auto;border-top:1px solid var(--line);background:#fff}
+.ftop,.fbot{padding:0 var(--edge)}
+.ftop{padding-top:48px;padding-bottom:40px;display:grid;gap:36px}
+.flogo{display:inline-block}
+.flogo svg{height:28px;width:auto;display:block;aspect-ratio:249.29/51.25}
+.fcols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:32px var(--gut)}
+.fcol h3{margin:0 0 14px;font-size:12px;font-weight:600;color:var(--mute);padding-bottom:10px;border-bottom:1px solid var(--line)}
+.fcol ul,.fbot ul{list-style:none;margin:0;padding:0}
+.fcol li a{display:block;padding:5px 0;font-size:14px}
+.fcol li a:hover,.fbot a:hover{color:var(--ot)}
+.fbot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 24px;padding-top:20px;padding-bottom:20px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.fbot p{margin:0}
+.fbot ul{display:flex;gap:24px}
+/* Prototype version switch, in the footer bottom bar next to Cookie settings: the current version is underlined */
+.fbot .ver a[aria-current=page]{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+@media(max-width:1240px){.fcols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}}
+@media(max-width:1100px){.g10{grid-template-columns:repeat(2,minmax(0,1fr))}.g10>.col{grid-column:auto}.g10>.col:first-child{grid-column:1 / -1}.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1600px){.menu>button,.menu>a{padding:0 12px}}
+@media(max-width:1240px){ /* burger below 1240px; the main bar only holds the logo, menu and Talk to us, so the centred menu fits down to about 1100px */
+.bar{grid-template-columns:1fr auto}
+.menu{display:none}
+.burger{display:flex}
+.cta{padding:0 16px}
+.panel,.shade{display:none!important}
+.mob.on{display:block;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);max-height:calc(100vh - 109px);overflow:auto}
+.mob>div{border-top:1px solid var(--line)}
+.mob>div>button,.mob>div>a{width:100%;display:flex;justify-content:space-between;align-items:center;padding:0 max(3vw,16px);min-height:56px;font-weight:500;font-size:16px}
+.mob .inner{padding:4px max(3vw,16px) 24px;grid-template-columns:minmax(0,1fr)!important;gap:20px}
+.mob .feat i{display:none}
+.mob .plat{grid-column:auto}
+.mob .inner.tb{padding:4px max(3vw,16px) 24px}
+.mob .trail{flex-direction:row;padding:0;background:none;gap:8px}
+.mob .trail button{flex:1;justify-content:center;border:1px solid var(--line);font-size:14px;min-height:44px}
+.mob .trail button[aria-selected=true]{border-color:var(--ot)}
+.mob .trail .chev{display:none}
+.mob .tpane{padding:20px 0 0;grid-template-columns:minmax(0,1fr);gap:20px}
+}
+@media(max-width:420px){.cta{padding:0 12px}.bar{gap:10px}.logo .lg{height:26px}}
+@media(prefers-reduced-motion:reduce){.panel.on{animation:none}.chev{transition:none}}
+
+/* Grid overlay, toggled with the G key: 12 columns, 20px gutters, 40px margins (the page margin, --edge) */
+.gridov{position:fixed;inset:0;z-index:100;pointer-events:none;padding:0 var(--edge);display:none;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gut)}
+.gridov.on{display:grid}
+.gridov i{background:rgba(255,0,80,.08);border-left:1px solid rgba(255,0,80,.25);border-right:1px solid rgba(255,0,80,.25)}
+
+/* Product pages (cms.html, trix.html, lief.html): a 600px hero with a benefit-led intro, then a bar along the bottom holding the product sub-navigation */
+.phero{height:600px;display:grid;grid-template-rows:1fr auto;background:#f3f1fd;border-bottom:1px solid var(--line)}
+.phero-in{align-self:center;padding:0 var(--edge);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--gut)}
+.phero-tx{grid-column:1 / span 7}
+.eyebrow{margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ot)}
+.phero h1{margin:0 0 20px;font-size:52px;line-height:1.08;font-weight:600;letter-spacing:-.02em}
+.phero .sub{margin:0;max-width:60ch;font-size:18px;line-height:1.6;color:var(--mute)}
+.subnav{background:var(--ot);padding:0 var(--edge);display:flex;justify-content:flex-end}
+.subnav ul{list-style:none;margin:0;padding:0;display:flex}
+.subnav a{display:flex;align-items:center;height:56px;padding:0 18px;font-size:14px;font-weight:500;color:#fff;border-bottom:2px solid transparent}
+.subnav li:last-child a{padding-right:0}
+.subnav a:hover{border-bottom-color:#fff}
+@media(max-width:1100px){.phero-tx{grid-column:1 / -1}.phero h1{font-size:40px}}
+@media(max-width:600px){.phero{height:auto;min-height:520px}.phero-in{padding-top:56px;padding-bottom:56px}.phero h1{font-size:32px}.phero .sub{font-size:16px}.subnav{overflow-x:auto;justify-content:flex-start}.subnav a{padding:0 14px;white-space:nowrap}.subnav li:first-child a{padding-left:0}}
