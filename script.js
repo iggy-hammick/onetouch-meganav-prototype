@@ -49,11 +49,19 @@ const ico=k=>`<svg class="icb" viewBox="0 0 24 24" aria-hidden="true"><path d="$
 const item=x=>{const sm=x.d?`<small>${x.d}</small>`:"";
   return x.i?`<span class="ib${x.mod?" ib-m":""}">${ico(x.i)}</span><span class="tx">${x.t}${sm}</span>`:x.t+sm};
 const L=a=>a.map(x=>typeof x==="string"?`<li><a href="${pageFor(x)}">${x}</a></li>`:x.h?`<li class="lh">${x.h}</li>`:`<li><a href="${pageFor(x.t)}" class="${[x.big?"big":"",x.i?"ia":""].join(" ").trim()}">${item(x)}</a></li>`).join("");
-const col=(h,a,cls)=>`<div class="col${cls?" "+cls:""}">${h?`<h3>${h}</h3>`:""}<ul>${L(a)}</ul></div>`;
+// Prototype notes: a "?" next to a dropdown column heading explains the thinking behind that section (shown on hover, focus or tap). Matched by heading text, in every dropdown and country.
+const TIPS={
+  "Platform":"This is a breakdown and hierarchy of your products and modules. It should illustrate that modules sit within the OneTouch CMS, and Tri.x sits as a standalone product.",
+  "Who we work with":"This is the industry vertical identification route. Here we list all of the different business types that you work with.",
+  "How we help":"These are benefit-led needs or requirements."};
+let tipN=0;
+const tip=h=>{if(!TIPS[h])return"";const id="tip-"+(++tipN);return `<span class="tip"><button type="button" class="tip-btn" aria-label="Why ${h} is structured this way" aria-describedby="${id}">?</button><span class="tip-tx" role="tooltip" id="${id}">${TIPS[h]}</span></span>`};
+const head=h=>`<h3>${h}${tip(h)}</h3>`;
+const col=(h,a,cls)=>`<div class="col${cls?" "+cls:""}">${h?head(h):""}<ul>${L(a)}</ul></div>`;
 // Product list (Platform / Products): full-width rows with icons and lines between.
 // x.main: main products (OneTouch CMS, Lief, Tri.x) get bigger text and icons; x.line: "faint" or "strong" line above the row (default faint)
 const prow=x=>`<li class="pl${x.main?" pl-big":""}${x.line==="strong"?" pl-strong":""}"><a href="${pageFor(x.t)}"><span class="ib${x.mod?" ib-m":""}">${ico(x.i)}</span><span class="tx"><b>${x.t}</b>${x.d?`<small>${x.d}</small>`:""}</span></a></li>`;
-const plist=(h,items)=>`<div class="col plat"><h3>${h}</h3><ul class="plist">${items.map(prow).join("")}</ul></div>`;
+const plist=(h,items)=>`<div class="col plat">${head(h)}<ul class="plist">${items.map(prow).join("")}</ul></div>`;
 const feat=(t,s)=>`<a class="feat" href="#"><i></i><div><b>${t}</b><span>${s}</span></div></a>`;
 // Vertical audience tabs (For adults / For children) on the left of a dropdown; aud holds the chosen tab per dropdown
 let aud={solutions:"adults"};
