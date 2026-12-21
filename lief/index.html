@@ -6,7 +6,7 @@
 <title>Lief | OneTouch meganav</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css?v=20261221e">
+<link rel="stylesheet" href="../styles.css?v=20261221f">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -127,7 +127,7 @@
 </header>
 <div class="shade" id="shade"></div>
 
-<!-- Product page hero: eyebrow (product name), benefit-led H1 and subtitle, then the product sub-navigation in a bar along the bottom -->
+<!-- Product page: the hero (eyebrow, benefit-led H1, subtitle) and the sub-navigation bar stay the same; the content below the bar changes with the sub-navigation (#features, #solutions, #customer-stories, #pricing) -->
 <main>
   <section class="phero" aria-labelledby="ph-title">
     <div class="phero-in">
@@ -139,12 +139,28 @@
     </div>
     <nav class="subnav" aria-label="Lief">
       <ul>
-        <li><a href="features/">Features</a></li>
-        <li><a href="solutions/">Solutions</a></li>
-        <li><a href="customer-stories/">Customer stories</a></li>
-        <li><a href="pricing/">Pricing</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#solutions">Solutions</a></li>
+        <li><a href="#customer-stories">Customer stories</a></li>
+        <li><a href="#pricing">Pricing</a></li>
       </ul>
     </nav>
+  </section>
+  <section class="ppanel" id="panel-features" data-panel="features" aria-labelledby="pp-features">
+    <h2 id="pp-features">Lief features</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+  </section>
+  <section class="ppanel" id="panel-solutions" data-panel="solutions" aria-labelledby="pp-solutions" hidden>
+    <h2 id="pp-solutions">Lief solutions</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+  </section>
+  <section class="ppanel" id="panel-customer-stories" data-panel="customer-stories" aria-labelledby="pp-customer-stories" hidden>
+    <h2 id="pp-customer-stories">Lief customer stories</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+  </section>
+  <section class="ppanel" id="panel-pricing" data-panel="pricing" aria-labelledby="pp-pricing" hidden>
+    <h2 id="pp-pricing">Lief pricing</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
   </section>
 </main>
 
@@ -216,6 +232,6 @@
   </div>
 </footer>
 
-<script src="../script.js?v=20261221e"></script>
+<script src="../script.js?v=20261221f"></script>
 </body>
 </html>

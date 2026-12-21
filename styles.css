@@ -177,11 +177,9 @@ body{display:flex;flex-direction:column;min-height:100%}
 .subnav a:hover{border-bottom-color:#fff}
 @media(max-width:1100px){.phero-tx{grid-column:1 / -1}.phero h1{font-size:40px}}
 @media(max-width:600px){.phero{height:auto;min-height:520px}.phero-in{padding-top:56px;padding-bottom:56px}.phero h1{font-size:32px}.phero .sub{font-size:16px}.subnav{overflow-x:auto;justify-content:flex-start}.subnav a{padding:0 14px;white-space:nowrap}.subnav li:first-child a{padding-left:0}}
-/* Product subpages (e.g. cms/features/): a shorter hero with a breadcrumb eyebrow and the headline; the current page is underlined in the sub-navigation */
-.phero-sm{height:400px}
-.eyebrow a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.eyebrow a:hover{color:var(--otd)}
-.eyebrow .crumb-sep{margin:0 8px;color:var(--mute)}
-.subnav a[aria-current=page]{border-bottom-color:#fff}
-.phero-sm h1{margin:0}
-@media(max-width:600px){.phero-sm{height:auto;min-height:320px}}
+/* Product page content below the sub-navigation bar: one section per sub-navigation item, swapped by the URL hash; the sub-navigation underlines the one showing */
+.subnav a[aria-current]{border-bottom-color:#fff}
+.ppanel{padding:72px var(--edge) 96px;min-height:420px}
+.ppanel h2{margin:0 0 16px;font-size:32px;line-height:1.15;font-weight:600;letter-spacing:-.01em}
+.ppanel p{margin:0;max-width:60ch;font-size:16px;line-height:1.6;color:var(--mute)}
+@media(max-width:600px){.ppanel{padding:48px var(--edge) 64px;min-height:0}.ppanel h2{font-size:26px}}

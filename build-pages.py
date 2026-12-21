@@ -6,8 +6,9 @@ Run from this folder after changing the header or footer in index.html:
     python3 build-pages.py
 
 It writes:
-  cms/index.html, trix/index.html, lief/index.html        product pages (600px hero + sub-navigation)
-  <product>/<section>/index.html                          12 subpages: features, solutions, customer-stories, pricing
+  cms/index.html, trix/index.html, lief/index.html        product pages: 600px hero, sub-navigation bar, and one content
+                                                          section per sub-navigation item (#features, #solutions,
+                                                          #customer-stories, #pricing), swapped by script.js
   cms.html, trix.html, lief.html                          redirects from the old product page addresses
 """
 from pathlib import Path
@@ -24,7 +25,7 @@ PRODUCTS = [
     ("lief", "Lief", "Give every child a record that tells their whole story"),
 ]
 SECTIONS = [
-    # folder, sub-navigation label, headline word
+    # URL hash, sub-navigation label, section headline word
     ("features", "Features", "features"),
     ("solutions", "Solutions", "solutions"),
     ("customer-stories", "Customer stories", "customer stories"),
@@ -53,19 +54,28 @@ def page(template, root, title, main_html):
     s = must_replace(s, '<div class="shade" id="shade"></div>', '<div class="shade" id="shade"></div>\n\n' + main_html)
     return s
 
-def subnav(name, prefix, current=None):
-    cur = ' aria-current="page"'
-    items = "\n".join(
-        f'        <li><a href="{prefix}{slug}/"{cur if slug == current else ""}>{label}</a></li>'
-        for slug, label, _ in SECTIONS)
+def subnav(name):
+    items = "\n".join(f'        <li><a href="#{slug}">{label}</a></li>' for slug, label, _ in SECTIONS)
     return f'''    <nav class="subnav" aria-label="{name}">
       <ul>
 {items}
       </ul>
     </nav>'''
 
+def panels(name):
+    # One section per sub-navigation item. script.js shows the one named in the URL hash (#features etc.) and hides the rest;
+    # with no hash, the first. The ids are prefixed "panel-" so following a hash link doesn't scroll the page.
+    out = []
+    for i, (slug, label, word) in enumerate(SECTIONS):
+        hidden = "" if i == 0 else " hidden"
+        out.append(f'''  <section class="ppanel" id="panel-{slug}" data-panel="{slug}" aria-labelledby="pp-{slug}"{hidden}>
+    <h2 id="pp-{slug}">{name} {word}</h2>
+    <p>{LOREM}</p>
+  </section>''')
+    return "\n".join(out)
+
 def product_main(name, h1):
-    return f'''<!-- Product page hero: eyebrow (product name), benefit-led H1 and subtitle, then the product sub-navigation in a bar along the bottom -->
+    return f'''<!-- Product page: the hero (eyebrow, benefit-led H1, subtitle) and the sub-navigation bar stay the same; the content below the bar changes with the sub-navigation (#features, #solutions, #customer-stories, #pricing) -->
 <main>
   <section class="phero" aria-labelledby="ph-title">
     <div class="phero-in">
@@ -75,22 +85,9 @@ def product_main(name, h1):
         <p class="sub">{LOREM}</p>
       </div>
     </div>
-{subnav(name, "")}
+{subnav(name)}
   </section>
-</main>'''
-
-def section_main(name, label, word, slug):
-    return f'''<!-- Product subpage hero: breadcrumb eyebrow back to the product page, the headline, then the product sub-navigation with this page underlined -->
-<main>
-  <section class="phero phero-sm" aria-labelledby="ph-title">
-    <div class="phero-in">
-      <div class="phero-tx">
-        <p class="eyebrow"><a href="../">{name}</a><span class="crumb-sep" aria-hidden="true">/</span>{label}</p>
-        <h1 id="ph-title">{name} {word}</h1>
-      </div>
-    </div>
-{subnav(name, "../", slug)}
-  </section>
+{panels(name)}
 </main>'''
 
 def redirect(target):
@@ -116,9 +113,6 @@ def main():
     template = (HERE / "index.html").read_text()
     for folder, name, h1 in PRODUCTS:
         write(f"{folder}/index.html", page(template, "../", name, product_main(name, h1)))
-        for slug, label, word in SECTIONS:
-            write(f"{folder}/{slug}/index.html",
-                  page(template, "../../", f"{label} | {name}", section_main(name, label, word, slug)))
         write(f"{folder}.html", redirect(f"{folder}/index.html"))
 
 if __name__ == "__main__":

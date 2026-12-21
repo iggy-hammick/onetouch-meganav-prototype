@@ -181,3 +181,13 @@ document.addEventListener("keydown",e=>{if(e.key.toLowerCase()!=="g"||e.metaKey|
 
 // Opened from disk (file://), a link to a folder such as cms/ shows a file listing; go to the folder's index.html instead. Online the clean folder URL is kept.
 if(location.protocol==="file:")document.addEventListener("click",e=>{const a=e.target.closest('a[href$="/"]');if(a&&!e.defaultPrevented){e.preventDefault();location.href=a.href+"index.html"}});
+
+// Product pages: the sub-navigation (#features, #solutions, ...) swaps the section below the purple bar without leaving the page.
+// The hash names the section; with no hash or an unknown one, the first section shows. Back and forward move between sections.
+const ppanels=[...document.querySelectorAll("[data-panel]")];
+if(ppanels.length){
+  const showPanel=()=>{const h=location.hash.slice(1),id=ppanels.some(p=>p.dataset.panel===h)?h:ppanels[0].dataset.panel;
+    ppanels.forEach(p=>p.hidden=p.dataset.panel!==id);
+    document.querySelectorAll(".subnav a").forEach(a=>a.getAttribute("href")==="#"+id?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"))};
+  addEventListener("hashchange",showPanel);showPanel();
+}

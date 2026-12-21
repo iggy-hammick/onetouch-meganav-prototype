@@ -15,21 +15,13 @@ Both prototype versions live in this one folder. The **Recommended** (Version 2)
 
 ## Product pages (Recommended only)
 
-Each product has its own folder, so the URLs show the page hierarchy:
+One page per product: `cms/`, `trix/` and `lief/`.
 
-| | OneTouch CMS | Tri.x | Lief |
-|---|---|---|---|
-| Product page | `cms/` | `trix/` | `lief/` |
-| Features | `cms/features/` | `trix/features/` | `lief/features/` |
-| Solutions | `cms/solutions/` | `trix/solutions/` | `lief/solutions/` |
-| Customer stories | `cms/customer-stories/` | `trix/customer-stories/` | `lief/customer-stories/` |
-| Pricing | `cms/pricing/` | `trix/pricing/` | `lief/pricing/` |
-
-- **Product page:** a 600px hero with an eyebrow (the product name), a benefit-led H1 and a lorem ipsum subtitle, then a purple bar along the bottom with the sub-navigation.
-- **Subpages:** a 400px hero with a breadcrumb (product name / section, the product name links back) and a headline such as "OneTouch CMS features". The current page is underlined in the sub-navigation.
+- **Hero:** 600px, with an eyebrow (the product name), a benefit-led H1 and a lorem ipsum subtitle, then a purple bar along the bottom with the sub-navigation: Features, Solutions, Customer stories, Pricing.
+- **Content below the bar:** the hero and bar stay the same; the sub-navigation swaps the section underneath without leaving the page. The URL hash names the section, for example `cms/#features`, `cms/#solutions`, `cms/#customer-stories`, `cms/#pricing`. With no hash, Features shows. The section showing is underlined in the bar, and the browser's back and forward buttons move between sections. This is handled at the end of `script.js`.
 - The menu links come from `PAGES` in `script.js`, matched by product name. Tri.x appears under both Adult care and Children’s care, and both go to `trix/`. The footer's OneTouch CMS, Lief and Tri.x links point at the product pages too.
 - `cms.html`, `trix.html` and `lief.html` only redirect old links to the new folders.
-- Opened from disk rather than online, folder links go to the folder's `index.html` (handled at the end of `script.js`).
+- Opened from disk rather than online, folder links go to the folder's `index.html` (also handled in `script.js`).
 
 **These pages are generated.** Their header and footer are copies of `index.html`. After changing the header or footer, or the product headlines, run:
 
@@ -37,7 +29,7 @@ Each product has its own folder, so the URLs show the page hierarchy:
 python3 build-pages.py
 ```
 
-Product names, headlines and sections are listed at the top of `build-pages.py`. Hero and sub-navigation styles are at the end of `styles.css` (`.phero`, `.subnav`).
+Product names, headlines and sections are listed at the top of `build-pages.py`. Hero, sub-navigation and section styles are at the end of `styles.css` (`.phero`, `.subnav`, `.ppanel`).
 
 ## What Recommended (Version 2) changes
 
