@@ -134,8 +134,9 @@ body{display:flex;flex-direction:column;min-height:100%}
 .fbot .ver a[aria-current=page]{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 /* Prototype notes: "?" next to a dropdown column heading; the note shows on hover, keyboard focus or tap, as wide as the column (up to 340px) */
 .col h3{position:relative;display:flex;align-items:center;gap:8px}
-.tip-btn{width:16px;height:16px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid currentColor;font-size:10px;font-weight:700;line-height:1;color:var(--mute);letter-spacing:0;cursor:help}
-.tip-btn:hover,.tip-btn:focus-visible{color:var(--ot)}
+/* Round, in the same soft tint as the OneTouch CMS and Tri.x icon squares (#efecfd), with a black "?"; the one deliberate exception to the no-rounded-corners rule */
+.tip-btn{width:18px;height:18px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#efecfd;font-size:11px;font-weight:700;line-height:1;color:var(--ink);letter-spacing:0;cursor:help}
+.tip-btn:hover,.tip-btn:focus-visible{background:#ddd6fb}
 .tip-tx{position:absolute;left:0;right:0;top:calc(100% + 6px);max-width:340px;z-index:3;padding:12px 14px;background:var(--ink);color:#fff;font-size:13px;line-height:1.5;font-weight:400;text-transform:none;letter-spacing:0;opacity:0;visibility:hidden;transition:opacity .12s;pointer-events:none}
 .tip:hover .tip-tx,.tip-btn:focus+.tip-tx{opacity:1;visibility:visible}
 @media(prefers-reduced-motion:reduce){.tip-tx{transition:none}}
