@@ -76,8 +76,8 @@ header{position:relative;z-index:10;background:#fff}
 .tpane{padding:36px 0 40px 48px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;align-content:start}
 .col h3{margin:0 0 14px;font-size:12px;font-weight:600;color:var(--mute);padding-bottom:10px;border-bottom:1px solid var(--line)}
 .col ul{list-style:none;margin:0;padding:0}
-/* "hb" and the Platform/Products blocks: eyebrow headings (capitals, small, letter-spaced, black, bold) */
-.col.hb h3,.col.plat h3{font-size:12px;line-height:1.4;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink)}
+/* Every dropdown column heading (Platform, Who we work with, How we help, and the Who we are and Resources columns): eyebrow style (capitals, small, letter-spaced, black, bold) */
+.col h3{font-size:12px;line-height:1.4;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--ink)}
 .col li a{display:block;padding:6px 0;font-size:15px}
 .col li a:hover{color:var(--ot)}
 .col li a small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
