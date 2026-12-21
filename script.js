@@ -47,7 +47,7 @@ const PAGES={"OneTouch CMS":"cms/","Tri.x":"trix/","Lief":"lief/"};
 const pageFor=t=>PAGES[t]?ROOT+PAGES[t]:"#";
 const ico=k=>`<svg class="icb" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg>`;
 const item=x=>{const sm=x.d?`<small>${x.d}</small>`:"";
-  return x.i?`<span class="ib${x.mod?" ib-m":""}">${ico(x.i)}</span><span class="tx">${x.t}${sm}</span>`:x.t+sm};
+  return x.i?`<span class="ib${x.mod?" ib-m":""}${x.i==="lief"?" ib-lief":""}">${ico(x.i)}</span><span class="tx">${x.t}${sm}</span>`:x.t+sm};
 const L=a=>a.map(x=>typeof x==="string"?`<li><a href="${pageFor(x)}">${x}</a></li>`:x.h?`<li class="lh">${x.h}</li>`:`<li><a href="${pageFor(x.t)}" class="${[x.big?"big":"",x.i?"ia":""].join(" ").trim()}">${item(x)}</a></li>`).join("");
 // Prototype notes: a "?" next to a dropdown column heading (or the top-nav Pricing link) explains the thinking behind that section (shown on hover, focus or click). Matched by heading text, in every dropdown and country. Desktop dropdowns only: hidden in the mobile menu (styles.css).
 const TIPS={
@@ -62,7 +62,7 @@ const head=h=>`<h3>${h}${tip(h)}</h3>`;
 const col=(h,a,cls)=>`<div class="col${cls?" "+cls:""}">${h?head(h):""}<ul>${L(a)}</ul></div>`;
 // Product list (Platform / Products): full-width rows with icons and lines between.
 // x.main: main products (OneTouch CMS, Lief, Tri.x) get bigger text and icons; x.line: "faint" or "strong" line above the row (default faint)
-const prow=x=>`<li class="pl${x.main?" pl-big":""}${x.line==="strong"?" pl-strong":""}"><a href="${pageFor(x.t)}"><span class="ib${x.mod?" ib-m":""}">${ico(x.i)}</span><span class="tx"><b>${x.t}</b>${x.d?`<small>${x.d}</small>`:""}</span></a></li>`;
+const prow=x=>`<li class="pl${x.main?" pl-big":""}${x.line==="strong"?" pl-strong":""}"><a href="${pageFor(x.t)}"><span class="ib${x.mod?" ib-m":""}${x.i==="lief"?" ib-lief":""}">${ico(x.i)}</span><span class="tx"><b>${x.t}</b>${x.d?`<small>${x.d}</small>`:""}</span></a></li>`;
 const plist=(h,items)=>`<div class="col plat">${head(h)}<ul class="plist">${items.map(prow).join("")}</ul></div>`;
 const feat=(t,s)=>`<a class="feat" href="#"><i></i><div><b>${t}</b><span>${s}</span></div></a>`;
 // Vertical audience tabs (For adults / For children) on the left of a dropdown; aud holds the chosen tab per dropdown

@@ -94,6 +94,7 @@ header{position:relative;z-index:10;background:#fff}
 .ib{flex:none;width:32px;height:32px;background:#efecfd;color:var(--ot);display:flex;align-items:center;justify-content:center}
 .tx{display:block}
 .ib-m{background:none;border:1px solid #cfc5f8}
+.ib-lief{background:#e8f6f5;color:#039fa8} /* Lief's icon tile in Lief greens (light teal tile, teal icon, from lief.care) */
 .ib-m .icb{width:20px;height:20px;stroke-width:1.2}
 /* In-list label, e.g. the add-ons heading under the core products */
 .col li.lh{margin:12px 0 4px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;font-weight:600;color:var(--mute)}
