@@ -49,12 +49,13 @@ const ico=k=>`<svg class="icb" viewBox="0 0 24 24" aria-hidden="true"><path d="$
 const item=x=>{const sm=x.d?`<small>${x.d}</small>`:"";
   return x.i?`<span class="ib${x.mod?" ib-m":""}">${ico(x.i)}</span><span class="tx">${x.t}${sm}</span>`:x.t+sm};
 const L=a=>a.map(x=>typeof x==="string"?`<li><a href="${pageFor(x)}">${x}</a></li>`:x.h?`<li class="lh">${x.h}</li>`:`<li><a href="${pageFor(x.t)}" class="${[x.big?"big":"",x.i?"ia":""].join(" ").trim()}">${item(x)}</a></li>`).join("");
-// Prototype notes: a "?" next to a dropdown column heading explains the thinking behind that section (shown on hover, focus or click). Matched by heading text, in every dropdown and country. Desktop dropdowns only: hidden in the mobile menu (styles.css).
+// Prototype notes: a "?" next to a dropdown column heading (or the top-nav Pricing link) explains the thinking behind that section (shown on hover, focus or click). Matched by heading text, in every dropdown and country. Desktop dropdowns only: hidden in the mobile menu (styles.css).
 const TIPS={
   "Platform":"This is a breakdown and hierarchy of your products and modules. It should illustrate that modules sit within the OneTouch CMS, and Tri.x sits as a standalone product.",
   "Who we work with":"This is the industry vertical identification route. Here we list all of the different business types that you work with.",
   "How we help":"These are benefit-led needs or requirements.",
-  "Products":"These are the products for children’s care. Lief and Tri.x each sit as standalone products, so neither is shown inside the other."};
+  "Products":"These are the products for children’s care. Lief and Tri.x each sit as standalone products, so neither is shown inside the other.",
+  "Pricing":"We recommend one global pricing page in the top nav, which will route people to the right product-level pricing. We’ll reflect the different approaches for adult and children’s care in the content."};
 let tipN=0;
 const tip=h=>{if(!TIPS[h])return"";const id="tip-"+(++tipN);return `<span class="tip"><button type="button" class="tip-btn" aria-label="Why ${h} is structured this way" aria-describedby="${id}">?</button><span class="tip-tx" role="tooltip" id="${id}">${TIPS[h]}</span></span>`};
 const head=h=>`<h3>${h}${tip(h)}</h3>`;
@@ -146,7 +147,7 @@ function render(){
   // Menus for this country: an entry with show(c) appears only where it returns true
   const MM=M.filter(m=>!m.show||m.show(c));
   if(open&&!MM.some(m=>m.id===open))open=null;
-  $("menu").innerHTML=MM.map(m=>`<button id="mb-${m.id}" data-m="${m.id}" aria-expanded="${open===m.id}" aria-controls="p-${m.id}">${lbl(m,c)}${chev}</button>`).join("")+`<a href="#">Pricing</a>`;
+  $("menu").innerHTML=MM.map(m=>`<button id="mb-${m.id}" data-m="${m.id}" aria-expanded="${open===m.id}" aria-controls="p-${m.id}">${lbl(m,c)}${chev}</button>`).join("")+`<a href="#">Pricing</a>${tip("Pricing")}`; // the note sits just after the top-nav Pricing link (desktop only; the mobile menu has none)
   $("panels").innerHTML=MM.map(m=>`<div class="panel${open===m.id?" on":""}${noAnim?" na":""}" id="p-${m.id}"><div class="inner ${typeof m.cls==="function"?m.cls(c):m.cls}">${m.cols(c).join("")}</div></div>`).join("");
   $("ccbtn").innerHTML=`${c.flag}<span class="code">${c.code}</span>${chev}`;
   $("ccbtn").setAttribute("aria-expanded",ccOpen);
