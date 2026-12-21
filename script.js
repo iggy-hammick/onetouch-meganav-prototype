@@ -40,9 +40,11 @@ const I={
   learn:"M12 4L2 9l10 5l10-5zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5",
   insights:"M5 20V11M11 20V5M17 20v-7M2 20h20"
 };
-// Product pages: menu items with these names link to their page (Tri.x appears under both Adult care and Children’s care; both go to trix.html). Everything else stays "#".
-const PAGES={"OneTouch CMS":"cms.html","Tri.x":"trix.html","Lief":"lief.html"};
-const pageFor=t=>PAGES[t]||"#";
+// ROOT: the way back to the site root from this page ("" on the home page, "../" on a product page, "../../" on a product subpage), set by data-root on <html>
+const ROOT=document.documentElement.dataset.root||"";
+// Product pages: menu items with these names link to their folder (Tri.x appears under both Adult care and Children’s care; both go to trix/). Everything else stays "#".
+const PAGES={"OneTouch CMS":"cms/","Tri.x":"trix/","Lief":"lief/"};
+const pageFor=t=>PAGES[t]?ROOT+PAGES[t]:"#";
 const ico=k=>`<svg class="icb" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg>`;
 const item=x=>{const sm=x.d?`<small>${x.d}</small>`:"";
   return x.i?`<span class="ib${x.mod?" ib-m":""}">${ico(x.i)}</span><span class="tx">${x.t}${sm}</span>`:x.t+sm};
@@ -148,7 +150,7 @@ function render(){
   // Footer: hide links not offered in the selected country (data-hide="ie au")
   document.querySelectorAll("[data-hide]").forEach(el=>{el.hidden=el.dataset.hide.split(" ").includes(cc)});
   // Footer: open the sitemap on the selected country
-  const sm=$("sitemap-link");if(sm)sm.href="sitemap.html#"+cc;
+  const sm=$("sitemap-link");if(sm)sm.href=ROOT+"sitemap.html#"+cc;
 }
 
 const toggle=id=>{open=open===id?null:id;ccOpen=false;render()};
@@ -176,3 +178,6 @@ render();
 // Grid overlay: press G to show or hide the 12-column layout grid (ignored while typing in a field)
 const gridov=document.createElement("div");gridov.className="gridov";gridov.setAttribute("aria-hidden","true");gridov.innerHTML="<i></i>".repeat(12);document.body.appendChild(gridov);
 document.addEventListener("keydown",e=>{if(e.key.toLowerCase()!=="g"||e.metaKey||e.ctrlKey||e.altKey||e.target.closest?.("input,textarea,select,[contenteditable]"))return;gridov.classList.toggle("on")});
+
+// Opened from disk (file://), a link to a folder such as cms/ shows a file listing; go to the folder's index.html instead. Online the clean folder URL is kept.
+if(location.protocol==="file:")document.addEventListener("click",e=>{const a=e.target.closest('a[href$="/"]');if(a&&!e.defaultPrevented){e.preventDefault();location.href=a.href+"index.html"}});

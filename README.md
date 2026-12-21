@@ -15,14 +15,29 @@ Both prototype versions live in this one folder. The **Recommended** (Version 2)
 
 ## Product pages (Recommended only)
 
-`cms.html`, `trix.html` and `lief.html` show what a product page with its own sub-navigation would look like. Each has a 600px hero with an eyebrow (the product name), a benefit-led H1 and a lorem ipsum subtitle, then a purple bar along the bottom with the sub-navigation (Features, Solutions, Customer stories, Pricing; these don't go anywhere yet).
+Each product has its own folder, so the URLs show the page hierarchy:
 
-- The menu links come from `PAGES` in `script.js`, matched by product name. Tri.x appears under both Adult care and Children’s care, and both go to `trix.html`.
-- The footer's OneTouch CMS, Lief and Tri.x links point at the pages too.
-- Each product page is a copy of `index.html` with the hero added, so a change to the header or footer needs making in all four files.
-- Hero and sub-navigation styles are at the end of `styles.css` (`.phero`, `.subnav`).
+| | OneTouch CMS | Tri.x | Lief |
+|---|---|---|---|
+| Product page | `cms/` | `trix/` | `lief/` |
+| Features | `cms/features/` | `trix/features/` | `lief/features/` |
+| Solutions | `cms/solutions/` | `trix/solutions/` | `lief/solutions/` |
+| Customer stories | `cms/customer-stories/` | `trix/customer-stories/` | `lief/customer-stories/` |
+| Pricing | `cms/pricing/` | `trix/pricing/` | `lief/pricing/` |
 
-Each sitemap mirrors its version's menus, so update the pair together when the nav changes.
+- **Product page:** a 600px hero with an eyebrow (the product name), a benefit-led H1 and a lorem ipsum subtitle, then a purple bar along the bottom with the sub-navigation.
+- **Subpages:** a 400px hero with a breadcrumb (product name / section, the product name links back) and a headline such as "OneTouch CMS features". The current page is underlined in the sub-navigation.
+- The menu links come from `PAGES` in `script.js`, matched by product name. Tri.x appears under both Adult care and Children’s care, and both go to `trix/`. The footer's OneTouch CMS, Lief and Tri.x links point at the product pages too.
+- `cms.html`, `trix.html` and `lief.html` only redirect old links to the new folders.
+- Opened from disk rather than online, folder links go to the folder's `index.html` (handled at the end of `script.js`).
+
+**These pages are generated.** Their header and footer are copies of `index.html`. After changing the header or footer, or the product headlines, run:
+
+```
+python3 build-pages.py
+```
+
+Product names, headlines and sections are listed at the top of `build-pages.py`. Hero and sub-navigation styles are at the end of `styles.css` (`.phero`, `.subnav`).
 
 ## What Recommended (Version 2) changes
 
