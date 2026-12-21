@@ -164,15 +164,15 @@ body{display:flex;flex-direction:column;min-height:100%}
 .gridov i{background:rgba(255,0,80,.08);border-left:1px solid rgba(255,0,80,.25);border-right:1px solid rgba(255,0,80,.25)}
 
 /* Product pages (cms/, trix/, lief/): a 600px block (hero, then the purple sub-navigation bar along its bottom), then the content the bar switches between */
-.phero{height:544px;display:grid;background:#f3f1fd} /* 544px hero + 56px bar = 600px */
+.phero{height:544px;display:grid;background:var(--p-hero,#f3f1fd)} /* 544px hero + 56px bar = 600px */
 .phero-in{align-self:center;padding:0 var(--edge);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--gut)}
 .phero-tx{grid-column:1 / span 7}
-.eyebrow{margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ot)}
-.phero h1{margin:0 0 20px;font-size:52px;line-height:1.08;font-weight:600;letter-spacing:-.02em}
+.eyebrow{margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--p-accent,var(--ot))}
+.phero h1{color:var(--p-ink,inherit);margin:0 0 20px;font-size:52px;line-height:1.08;font-weight:600;letter-spacing:-.02em}
 .phero .sub{margin:0;max-width:60ch;font-size:18px;line-height:1.6;color:var(--mute)}
 /* Sub-navigation bar: product name on the left, section links on the right; it sticks to the top of the window once scrolled to.
    It sits below the header in the stacking order so the main menu's dropdowns open over it. */
-.subnav{position:sticky;top:0;z-index:4;height:56px;background:var(--ot);padding:0 var(--edge);display:flex;justify-content:space-between;align-items:center;gap:24px;color:#fff}
+.subnav{position:sticky;top:0;z-index:4;height:56px;background:var(--p-bar,var(--ot));padding:0 var(--edge);display:flex;justify-content:space-between;align-items:center;gap:24px;color:#fff}
 .subnav-name{font-size:15px;font-weight:600;white-space:nowrap}
 .subnav ul{list-style:none;margin:0;padding:0;display:flex;flex:none} /* never squash the links; on narrow screens the bar scrolls sideways */
 .subnav a{display:flex;align-items:center;height:56px;padding:0 18px;font-size:14px;font-weight:500;color:#fff;border-bottom:2px solid transparent;white-space:nowrap}
@@ -183,14 +183,14 @@ body{display:flex;flex-direction:column;min-height:100%}
 .ppanel{padding:72px var(--edge) 96px}
 .pp-intro{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--gut);margin-bottom:72px}
 .pp-intro>div{grid-column:1 / span 7}
-.ppanel h2{margin:0 0 20px;font-size:36px;line-height:1.12;font-weight:600;letter-spacing:-.01em}
+.ppanel h2{color:var(--p-ink,inherit);margin:0 0 20px;font-size:36px;line-height:1.12;font-weight:600;letter-spacing:-.01em}
 .ppanel p{margin:0 0 16px;max-width:62ch;font-size:16px;line-height:1.65;color:var(--mute)}
 .ppanel p:last-child{margin-bottom:0}
 .pp-intro p.lead{font-size:19px;color:var(--ink)}
 .pp-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px var(--gut);align-items:center;padding:64px 0;border-top:1px solid var(--line)}
 .pp-row .tx{grid-column:1 / span 5}
 .pp-row h3{margin:0 0 14px;font-size:24px;line-height:1.2;font-weight:600}
-.pp-row .box{grid-column:7 / -1;aspect-ratio:4/3;background:var(--line)}
+.pp-row .box{grid-column:7 / -1;aspect-ratio:4/3;background:var(--p-box,var(--line))}
 
 @media(max-width:1100px){.phero-tx,.pp-intro>div{grid-column:1 / -1}.phero h1{font-size:40px}}
 @media(max-width:900px){.pp-row .tx,.pp-row .box{grid-column:1 / -1}.pp-row{padding:48px 0}}
@@ -198,3 +198,8 @@ body{display:flex;flex-direction:column;min-height:100%}
 .phero{height:auto;min-height:464px}.phero-in{padding-top:56px;padding-bottom:56px}.phero h1{font-size:32px}.phero .sub{font-size:16px}
 .subnav-name{display:none}.subnav{overflow-x:auto;justify-content:flex-start}.subnav a{padding:0 14px}.subnav li:first-child a{padding-left:0}
 .ppanel{padding:48px var(--edge) 64px}.pp-intro{margin-bottom:40px}.ppanel h2{font-size:28px}.pp-row h3{font-size:20px}}
+
+/* Product colour themes. The default (no theme) is OneTouch purple. Lief uses the greens from lief.care:
+   hero #e8f6f5 (their light teal), eyebrow #028a92 (their teal, darker shade for legibility), bar #1e6164 (their dark teal),
+   headings #132926 (their text colour), placeholder boxes #d1e8e8 (their divider tint) */
+.theme-lief{--p-hero:#e8f6f5;--p-accent:#028a92;--p-bar:#1e6164;--p-ink:#132926;--p-box:#d1e8e8}

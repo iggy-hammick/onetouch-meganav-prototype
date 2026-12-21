@@ -20,10 +20,10 @@ LOREM = ("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmo
          "ex ea commodo consequat.")
 
 PRODUCTS = [
-    # folder, product name, benefit-led H1, extra sub-navigation sections (added before Pricing)
-    ("cms", "OneTouch CMS", "Spend less time on paperwork and more time on care", ["switching"]),
-    ("trix", "Tri.x", "Keep every procedure current, without the chasing", []),
-    ("lief", "Lief", "Give every child a record that tells their whole story", ["switching"]),
+    # folder, product name, benefit-led H1, extra sub-navigation sections (added before Pricing), colour theme (styles.css .theme-<name>; None = OneTouch purple)
+    ("cms", "OneTouch CMS", "Spend less time on paperwork and more time on care", ["switching"], None),
+    ("trix", "Tri.x", "Keep every procedure current, without the chasing", [], None),
+    ("lief", "Lief", "Give every child a record that tells their whole story", ["switching"], "lief"),
 ]
 SECTIONS = [
     # URL hash, sub-navigation label, section headline word. Every product gets these, in this order.
@@ -103,10 +103,11 @@ def panels(name, secs):
   </section>''')
     return "\n".join(out)
 
-def product_main(name, h1, secs):
+def product_main(name, h1, secs, theme=None):
     hashes = ", ".join("#" + s[0] for s in secs)
+    cls = f' class="theme-{theme}"' if theme else ""
     return f'''<!-- Product page: the hero (eyebrow, benefit-led H1, subtitle) and the sub-navigation bar stay the same; the content below the bar changes with the sub-navigation ({hashes}) -->
-<main>
+<main{cls}>
   <section class="phero" aria-labelledby="ph-title">
     <div class="phero-in">
       <div class="phero-tx">
@@ -141,8 +142,8 @@ def write(rel, text):
 
 def main():
     template = (HERE / "index.html").read_text()
-    for folder, name, h1, extras in PRODUCTS:
-        write(f"{folder}/index.html", page(template, "../", name, product_main(name, h1, sections_for(extras))))
+    for folder, name, h1, extras, theme in PRODUCTS:
+        write(f"{folder}/index.html", page(template, "../", name, product_main(name, h1, sections_for(extras), theme)))
         write(f"{folder}.html", redirect(f"{folder}/index.html"))
 
 if __name__ == "__main__":
