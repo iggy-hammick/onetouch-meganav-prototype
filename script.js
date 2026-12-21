@@ -14,15 +14,15 @@ const C={
     inspect:"Ofsted inspections",
     adultFeatures:["Care planning","Scheduling & rostering","Digital care plans","eMAR & medication","HR toolkit","Invoicing & payroll","Compliance & audits","Carer mobile app & family portal","CQC assessment module"]},
   ie:{name:"Ireland",code:"IE",flag:ieFlag,
-    platformLabel:"Home care", // top-nav label for the single care dropdown (see the nav terminology sheet)
-    adults:["Home support","Complex care","Disability services","Live-in care","HSE-funded services","Care homes"],
+    platformLabel:"Our care platform", // top-nav label for the single care dropdown (Ireland and Australia)
+    adults:["Home care","Home support","Complex care","Disability services","Live-in care","HSE-funded services","Care homes"],
     kids:["Children’s residential centres","Foster care","Aftercare","Independent providers","Multi-home groups"],
     inspect:"HIQA inspection preparation",
     noKidsProducts:1, // no children's products sold in Ireland
     noKidsSolutions:1},
   au:{name:"Australia",code:"AU",flag:auFlag,
-    platformLabel:"Aged care & disability",
-    adults:["Home care & Support at Home","CHSP providers","Disability & NDIS","Complex care","Aged care","Community services","Care homes"],
+    platformLabel:"Our care platform",
+    adults:["Aged care & disability","Home care & Support at Home","CHSP providers","Disability & NDIS","Complex care","Aged care","Community services","Care homes"],
     kids:["Residential out-of-home care","Foster & kinship care","Leaving care","Independent providers","Multi-home groups"],
     inspect:"Audit & accreditation preparation",
     noKidsProducts:1, // no children's products sold in Australia
@@ -66,13 +66,13 @@ const adultModules=[
   {t:"Recruit",d:"Find and onboard new staff with ease",i:"recruit",mod:1,big:1},
   {t:"Learn",d:"Help your team learn wherever they are",i:"learn",mod:1,big:1},
   {t:"Insights",d:"Turn your data into better care",i:"insights",mod:1,big:1}];
-// Platform product list (UK Adult care; Ireland Home care, Australia Aged care & disability): OneTouch CMS, the three modules, then Tri.x below a stronger line
+// Platform product list (UK Adult care; Ireland and Australia Our care platform): OneTouch CMS, the three modules, then Tri.x below a stronger line
 const platform=[{...adultCore[0],main:1,d:"A single digital care ecosystem to manage every single operational need"},...adultModules,{...adultCore[1],main:1,line:"strong"}];
 const companySize=["Start-ups","Small providers","Medium providers","Enterprise"]; // Solutions › By company size (all audiences, all countries)
 const kidNeeds=c=>["Records & daily logs","Care & placement plans",c.inspect,"Policies & procedures","Legislation updates","Staff rotas"];
 const adultNeeds=["Care planning","Rostering & scheduling","Recruitment","Training","Compliance & quality","Business insights"];
 
-// Platform list, then Who we work with and How we help (UK Adult care; Ireland Home care, Australia Aged care & disability)
+// Platform list, then Who we work with and How we help (UK Adult care; Ireland and Australia Our care platform)
 const platformCols=c=>[
   plist("Platform",platform),
   col("Who we work with",c.adults,"hb"),

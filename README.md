@@ -29,7 +29,7 @@ Each sitemap mirrors its version's menus, so update the pair together when the n
 Version 2 applies client feedback and the labels from the "OneTouch nav terminology keyword evidence" sheet (Dec 2026):
 
 - UK dropdowns: Adult care, Children's care, Who we are, Resources.
-- Ireland: Home care. Australia: Aged care & disability.
+- Ireland and Australia: one care dropdown, "Our care platform". Its "Who we work with" list starts with Home care (Ireland) or Aged care & disability (Australia).
 - A thin top bar with "Already a OneTouch customer? Sign in", Support and the country selector.
 - A 12-column layout grid. Press **G** to show or hide it.
 
