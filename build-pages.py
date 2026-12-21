@@ -26,23 +26,28 @@ PRODUCTS = [
     ("lief", "Lief", "Give every child a record that tells their whole story", ["switching"], "lief"),
 ]
 SECTIONS = [
-    # URL hash, sub-navigation label, section headline word. Every product gets these, in this order.
-    ("overview", "Overview", "overview"),   # first, so it shows when the page opens with no hash
-    ("features", "Features", "features"),
-    ("solutions", "Solutions", "solutions"),
-    ("customer-stories", "Customer stories", "customer stories"),
-    ("pricing", "Pricing", "pricing"),
+    # URL hash, sub-navigation label, section headline ({name} = the product name). Every product gets these, in this order.
+    ("overview", "Overview", "{name} overview"),   # first, so it shows when the page opens with no hash
+    ("features", "Features", "{name} features"),
+    ("solutions", "Solutions", "{name} solutions"),
+    ("customer-stories", "Customer stories", "{name} customer stories"),
+    ("pricing", "Pricing", "{name} pricing"),
 ]
 EXTRA_SECTIONS = {
     # Only for the products that list them in PRODUCTS; placed just before Pricing
-    "switching": ("switching", "Switching", "switching"),
+    "switching": ("switching", "Switching", "{name} switching"),
+}
+SWAPPED_SECTIONS = {
+    # Per product: a section replaced by another in the same place
+    "trix": {"solutions": ("our-experts", "Our experts", "Our {name} experts")},
 }
 ROW_HEADINGS = ["Lorem ipsum dolor sit amet", "Consectetur adipiscing elit", "Sed do eiusmod tempor"]
 LOREM_2 = ("Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. "
            "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.")
 
-def sections_for(extras):
-    secs = list(SECTIONS)
+def sections_for(folder, extras):
+    swaps = SWAPPED_SECTIONS.get(folder, {})
+    secs = [swaps.get(s[0], s) for s in SECTIONS]
     at = [s[0] for s in secs].index("pricing")
     return secs[:at] + [EXTRA_SECTIONS[e] for e in extras] + secs[at:]
 
@@ -95,7 +100,7 @@ def panels(name, secs):
     </div>''' for h in ROW_HEADINGS)
         out.append(f'''  <section class="ppanel" id="panel-{slug}" data-panel="{slug}" aria-labelledby="pp-{slug}"{hidden}>
     <div class="pp-intro"><div>
-      <h2 id="pp-{slug}">{name} {word}</h2>
+      <h2 id="pp-{slug}">{word.format(name=name)}</h2>
       <p class="lead">{LOREM}</p>
       <p>{LOREM_2}</p>
     </div></div>
@@ -143,7 +148,7 @@ def write(rel, text):
 def main():
     template = (HERE / "index.html").read_text()
     for folder, name, h1, extras, theme in PRODUCTS:
-        write(f"{folder}/index.html", page(template, "../", name, product_main(name, h1, sections_for(extras), theme)))
+        write(f"{folder}/index.html", page(template, "../", name, product_main(name, h1, sections_for(folder, extras), theme)))
         write(f"{folder}.html", redirect(f"{folder}/index.html"))
 
 if __name__ == "__main__":
