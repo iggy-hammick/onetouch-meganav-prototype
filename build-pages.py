@@ -8,7 +8,8 @@ Run from this folder after changing the header or footer in index.html:
 It writes:
   cms/index.html, trix/index.html, lief/index.html        product pages: 600px hero, sub-navigation bar, and one content
                                                           section per sub-navigation item (#overview, #features,
-                                                          #solutions, #customer-stories, #pricing), swapped by script.js
+                                                          #solutions, #customer-stories, #switching on CMS and
+                                                          Lief, #pricing), swapped by script.js
   cms.html, trix.html, lief.html                          redirects from the old product page addresses
 """
 from pathlib import Path
@@ -19,19 +20,31 @@ LOREM = ("Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmo
          "ex ea commodo consequat.")
 
 PRODUCTS = [
-    # folder, product name, benefit-led H1
-    ("cms", "OneTouch CMS", "Spend less time on paperwork and more time on care"),
-    ("trix", "Tri.x", "Keep every procedure current, without the chasing"),
-    ("lief", "Lief", "Give every child a record that tells their whole story"),
+    # folder, product name, benefit-led H1, extra sub-navigation sections (added before Pricing)
+    ("cms", "OneTouch CMS", "Spend less time on paperwork and more time on care", ["switching"]),
+    ("trix", "Tri.x", "Keep every procedure current, without the chasing", []),
+    ("lief", "Lief", "Give every child a record that tells their whole story", ["switching"]),
 ]
 SECTIONS = [
-    # URL hash, sub-navigation label, section headline word
+    # URL hash, sub-navigation label, section headline word. Every product gets these, in this order.
     ("overview", "Overview", "overview"),   # first, so it shows when the page opens with no hash
     ("features", "Features", "features"),
     ("solutions", "Solutions", "solutions"),
     ("customer-stories", "Customer stories", "customer stories"),
     ("pricing", "Pricing", "pricing"),
 ]
+EXTRA_SECTIONS = {
+    # Only for the products that list them in PRODUCTS; placed just before Pricing
+    "switching": ("switching", "Switching", "switching"),
+}
+ROW_HEADINGS = ["Lorem ipsum dolor sit amet", "Consectetur adipiscing elit", "Sed do eiusmod tempor"]
+LOREM_2 = ("Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. "
+           "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.")
+
+def sections_for(extras):
+    secs = list(SECTIONS)
+    at = [s[0] for s in secs].index("pricing")
+    return secs[:at] + [EXTRA_SECTIONS[e] for e in extras] + secs[at:]
 
 def must_replace(s, old, new):
     assert s.count(old) == 1, f"expected exactly one {old!r} in index.html"
@@ -50,33 +63,49 @@ def page(template, root, title, main_html):
                      f'<li class="ver"><a href="{root}index.html" aria-current="page">Recommended</a></li>')
     s = must_replace(s, 'href="index-alt.html"', f'href="{root}index-alt.html"')
     s = must_replace(s, 'href="sitemap.html#uk"', f'href="{root}sitemap.html#uk"')
-    for folder, _, _ in PRODUCTS:
+    for folder, *_ in PRODUCTS:
         s = must_replace(s, f'href="{folder}/"', f'href="{root}{folder}/"')
     s = must_replace(s, '<div class="shade" id="shade"></div>', '<div class="shade" id="shade"></div>\n\n' + main_html)
     return s
 
-def subnav(name):
-    items = "\n".join(f'        <li><a href="#{slug}">{label}</a></li>' for slug, label, _ in SECTIONS)
-    return f'''    <nav class="subnav" aria-label="{name}">
-      <ul>
+def subnav(name, secs):
+    items = "\n".join(f'      <li><a href="#{slug}">{label}</a></li>' for slug, label, _ in secs)
+    return f'''  <!-- Sub-navigation bar: sticks to the top of the window once scrolled to -->
+  <nav class="subnav" aria-label="{name}">
+    <span class="subnav-name">{name}</span>
+    <ul>
 {items}
-      </ul>
-    </nav>'''
+    </ul>
+  </nav>'''
 
-def panels(name):
+def panels(name, secs):
     # One section per sub-navigation item. script.js shows the one named in the URL hash (#features etc.) and hides the rest;
     # with no hash, the first. The ids are prefixed "panel-" so following a hash link doesn't scroll the page.
+    # Each: an intro (headline and copy), then three rows of placeholder text on the left and a grey box on the right.
     out = []
-    for i, (slug, label, word) in enumerate(SECTIONS):
+    for i, (slug, label, word) in enumerate(secs):
         hidden = "" if i == 0 else " hidden"
+        rows = "\n".join(f'''    <div class="pp-row">
+      <div class="tx">
+        <h3>{h}</h3>
+        <p>{LOREM}</p>
+        <p>{LOREM_2}</p>
+      </div>
+      <div class="box" aria-hidden="true"></div>
+    </div>''' for h in ROW_HEADINGS)
         out.append(f'''  <section class="ppanel" id="panel-{slug}" data-panel="{slug}" aria-labelledby="pp-{slug}"{hidden}>
-    <h2 id="pp-{slug}">{name} {word}</h2>
-    <p>{LOREM}</p>
+    <div class="pp-intro"><div>
+      <h2 id="pp-{slug}">{name} {word}</h2>
+      <p class="lead">{LOREM}</p>
+      <p>{LOREM_2}</p>
+    </div></div>
+{rows}
   </section>''')
     return "\n".join(out)
 
-def product_main(name, h1):
-    return f'''<!-- Product page: the hero (eyebrow, benefit-led H1, subtitle) and the sub-navigation bar stay the same; the content below the bar changes with the sub-navigation (#overview, #features, #solutions, #customer-stories, #pricing) -->
+def product_main(name, h1, secs):
+    hashes = ", ".join("#" + s[0] for s in secs)
+    return f'''<!-- Product page: the hero (eyebrow, benefit-led H1, subtitle) and the sub-navigation bar stay the same; the content below the bar changes with the sub-navigation ({hashes}) -->
 <main>
   <section class="phero" aria-labelledby="ph-title">
     <div class="phero-in">
@@ -86,9 +115,9 @@ def product_main(name, h1):
         <p class="sub">{LOREM}</p>
       </div>
     </div>
-{subnav(name)}
   </section>
-{panels(name)}
+{subnav(name, secs)}
+{panels(name, secs)}
 </main>'''
 
 def redirect(target):
@@ -112,8 +141,8 @@ def write(rel, text):
 
 def main():
     template = (HERE / "index.html").read_text()
-    for folder, name, h1 in PRODUCTS:
-        write(f"{folder}/index.html", page(template, "../", name, product_main(name, h1)))
+    for folder, name, h1, extras in PRODUCTS:
+        write(f"{folder}/index.html", page(template, "../", name, product_main(name, h1, sections_for(extras))))
         write(f"{folder}.html", redirect(f"{folder}/index.html"))
 
 if __name__ == "__main__":

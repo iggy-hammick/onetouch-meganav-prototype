@@ -189,5 +189,8 @@ if(ppanels.length){
   const showPanel=()=>{const h=location.hash.slice(1),id=ppanels.some(p=>p.dataset.panel===h)?h:ppanels[0].dataset.panel;
     ppanels.forEach(p=>p.hidden=p.dataset.panel!==id);
     document.querySelectorAll(".subnav a").forEach(a=>a.getAttribute("href")==="#"+id?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"))};
-  addEventListener("hashchange",showPanel);showPanel();
+  // Switching section while scrolled down the page: bring the new section's top up to just under the stuck bar
+  const phero=document.querySelector(".phero");
+  addEventListener("hashchange",()=>{showPanel();const heroEnd=phero?phero.getBoundingClientRect().bottom+scrollY:0;if(scrollY>heroEnd)scrollTo(0,heroEnd)});
+  showPanel();
 }

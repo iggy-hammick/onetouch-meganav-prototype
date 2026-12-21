@@ -163,23 +163,38 @@ body{display:flex;flex-direction:column;min-height:100%}
 .gridov.on{display:grid}
 .gridov i{background:rgba(255,0,80,.08);border-left:1px solid rgba(255,0,80,.25);border-right:1px solid rgba(255,0,80,.25)}
 
-/* Product pages (cms.html, trix.html, lief.html): a 600px hero with a benefit-led intro, then a bar along the bottom holding the product sub-navigation */
-.phero{height:600px;display:grid;grid-template-rows:1fr auto;background:#f3f1fd;border-bottom:1px solid var(--line)}
+/* Product pages (cms/, trix/, lief/): a 600px block (hero, then the purple sub-navigation bar along its bottom), then the content the bar switches between */
+.phero{height:544px;display:grid;background:#f3f1fd} /* 544px hero + 56px bar = 600px */
 .phero-in{align-self:center;padding:0 var(--edge);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--gut)}
 .phero-tx{grid-column:1 / span 7}
 .eyebrow{margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ot)}
 .phero h1{margin:0 0 20px;font-size:52px;line-height:1.08;font-weight:600;letter-spacing:-.02em}
 .phero .sub{margin:0;max-width:60ch;font-size:18px;line-height:1.6;color:var(--mute)}
-.subnav{background:var(--ot);padding:0 var(--edge);display:flex;justify-content:flex-end}
-.subnav ul{list-style:none;margin:0;padding:0;display:flex}
-.subnav a{display:flex;align-items:center;height:56px;padding:0 18px;font-size:14px;font-weight:500;color:#fff;border-bottom:2px solid transparent}
+/* Sub-navigation bar: product name on the left, section links on the right; it sticks to the top of the window once scrolled to.
+   It sits below the header in the stacking order so the main menu's dropdowns open over it. */
+.subnav{position:sticky;top:0;z-index:4;height:56px;background:var(--ot);padding:0 var(--edge);display:flex;justify-content:space-between;align-items:center;gap:24px;color:#fff}
+.subnav-name{font-size:15px;font-weight:600;white-space:nowrap}
+.subnav ul{list-style:none;margin:0;padding:0;display:flex;flex:none} /* never squash the links; on narrow screens the bar scrolls sideways */
+.subnav a{display:flex;align-items:center;height:56px;padding:0 18px;font-size:14px;font-weight:500;color:#fff;border-bottom:2px solid transparent;white-space:nowrap}
 .subnav li:last-child a{padding-right:0}
-.subnav a:hover{border-bottom-color:#fff}
-@media(max-width:1100px){.phero-tx{grid-column:1 / -1}.phero h1{font-size:40px}}
-@media(max-width:600px){.phero{height:auto;min-height:520px}.phero-in{padding-top:56px;padding-bottom:56px}.phero h1{font-size:32px}.phero .sub{font-size:16px}.subnav{overflow-x:auto;justify-content:flex-start}.subnav a{padding:0 14px;white-space:nowrap}.subnav li:first-child a{padding-left:0}}
-/* Product page content below the sub-navigation bar: one section per sub-navigation item, swapped by the URL hash; the sub-navigation underlines the one showing */
-.subnav a[aria-current]{border-bottom-color:#fff}
-.ppanel{padding:72px var(--edge) 96px;min-height:420px}
-.ppanel h2{margin:0 0 16px;font-size:32px;line-height:1.15;font-weight:600;letter-spacing:-.01em}
-.ppanel p{margin:0;max-width:60ch;font-size:16px;line-height:1.6;color:var(--mute)}
-@media(max-width:600px){.ppanel{padding:48px var(--edge) 64px;min-height:0}.ppanel h2{font-size:26px}}
+.subnav a:hover,.subnav a[aria-current]{border-bottom-color:#fff}
+
+/* Content below the bar: one section per sub-navigation item, swapped by the URL hash. Each has an intro, then rows of text on the left and a grey placeholder box on the right. */
+.ppanel{padding:72px var(--edge) 96px}
+.pp-intro{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 var(--gut);margin-bottom:72px}
+.pp-intro>div{grid-column:1 / span 7}
+.ppanel h2{margin:0 0 20px;font-size:36px;line-height:1.12;font-weight:600;letter-spacing:-.01em}
+.ppanel p{margin:0 0 16px;max-width:62ch;font-size:16px;line-height:1.65;color:var(--mute)}
+.ppanel p:last-child{margin-bottom:0}
+.pp-intro p.lead{font-size:19px;color:var(--ink)}
+.pp-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px var(--gut);align-items:center;padding:64px 0;border-top:1px solid var(--line)}
+.pp-row .tx{grid-column:1 / span 5}
+.pp-row h3{margin:0 0 14px;font-size:24px;line-height:1.2;font-weight:600}
+.pp-row .box{grid-column:7 / -1;aspect-ratio:4/3;background:var(--line)}
+
+@media(max-width:1100px){.phero-tx,.pp-intro>div{grid-column:1 / -1}.phero h1{font-size:40px}}
+@media(max-width:900px){.pp-row .tx,.pp-row .box{grid-column:1 / -1}.pp-row{padding:48px 0}}
+@media(max-width:600px){
+.phero{height:auto;min-height:464px}.phero-in{padding-top:56px;padding-bottom:56px}.phero h1{font-size:32px}.phero .sub{font-size:16px}
+.subnav-name{display:none}.subnav{overflow-x:auto;justify-content:flex-start}.subnav a{padding:0 14px}.subnav li:first-child a{padding-left:0}
+.ppanel{padding:48px var(--edge) 64px}.pp-intro{margin-bottom:40px}.ppanel h2{font-size:28px}.pp-row h3{font-size:20px}}
