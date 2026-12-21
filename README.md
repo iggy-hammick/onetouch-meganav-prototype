@@ -17,8 +17,8 @@ Both prototype versions live in this one folder. The **Recommended** (Version 2)
 
 One page per product: `cms/`, `trix/` and `lief/`.
 
-- **Hero:** 600px, with an eyebrow (the product name), a benefit-led H1 and a lorem ipsum subtitle, then a purple bar along the bottom with the sub-navigation: Features, Solutions, Customer stories, Pricing.
-- **Content below the bar:** the hero and bar stay the same; the sub-navigation swaps the section underneath without leaving the page. The URL hash names the section, for example `cms/#features`, `cms/#solutions`, `cms/#customer-stories`, `cms/#pricing`. With no hash, Features shows. The section showing is underlined in the bar, and the browser's back and forward buttons move between sections. This is handled at the end of `script.js`.
+- **Hero:** 600px, with an eyebrow (the product name), a benefit-led H1 and a lorem ipsum subtitle, then a purple bar along the bottom with the sub-navigation: Overview, Features, Solutions, Customer stories, Pricing.
+- **Content below the bar:** the hero and bar stay the same; the sub-navigation swaps the section underneath without leaving the page. The URL hash names the section, for example `cms/#overview`, `cms/#features`, `cms/#solutions`, `cms/#customer-stories`, `cms/#pricing`. Overview is the product's landing section: it shows when the page opens with no hash. The section showing is underlined in the bar, and the browser's back and forward buttons move between sections. This is handled at the end of `script.js`.
 - The menu links come from `PAGES` in `script.js`, matched by product name. Tri.x appears under both Adult care and Children’s care, and both go to `trix/`. The footer's OneTouch CMS, Lief and Tri.x links point at the product pages too.
 - `cms.html`, `trix.html` and `lief.html` only redirect old links to the new folders.
 - Opened from disk rather than online, folder links go to the folder's `index.html` (also handled in `script.js`).

@@ -7,8 +7,8 @@ Run from this folder after changing the header or footer in index.html:
 
 It writes:
   cms/index.html, trix/index.html, lief/index.html        product pages: 600px hero, sub-navigation bar, and one content
-                                                          section per sub-navigation item (#features, #solutions,
-                                                          #customer-stories, #pricing), swapped by script.js
+                                                          section per sub-navigation item (#overview, #features,
+                                                          #solutions, #customer-stories, #pricing), swapped by script.js
   cms.html, trix.html, lief.html                          redirects from the old product page addresses
 """
 from pathlib import Path
@@ -26,6 +26,7 @@ PRODUCTS = [
 ]
 SECTIONS = [
     # URL hash, sub-navigation label, section headline word
+    ("overview", "Overview", "overview"),   # first, so it shows when the page opens with no hash
     ("features", "Features", "features"),
     ("solutions", "Solutions", "solutions"),
     ("customer-stories", "Customer stories", "customer stories"),
@@ -75,7 +76,7 @@ def panels(name):
     return "\n".join(out)
 
 def product_main(name, h1):
-    return f'''<!-- Product page: the hero (eyebrow, benefit-led H1, subtitle) and the sub-navigation bar stay the same; the content below the bar changes with the sub-navigation (#features, #solutions, #customer-stories, #pricing) -->
+    return f'''<!-- Product page: the hero (eyebrow, benefit-led H1, subtitle) and the sub-navigation bar stay the same; the content below the bar changes with the sub-navigation (#overview, #features, #solutions, #customer-stories, #pricing) -->
 <main>
   <section class="phero" aria-labelledby="ph-title">
     <div class="phero-in">
