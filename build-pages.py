@@ -108,6 +108,14 @@ def panels(name, secs):
   </section>''')
     return "\n".join(out)
 
+def with_sublogo(html, src, alt):
+    """Header: put a product logo beside the OneTouch logo, with a thin divider (used on the Lief page)."""
+    start = html.index('<a class="logo"')
+    end = html.index("</a>", start) + len("</a>")
+    return (html[:start] + '<div class="brand">' + html[start:end]
+            + f'<span class="brand-sep" aria-hidden="true"></span><img class="sublogo" src="{src}" alt="{alt}" width="567" height="265">'
+            + "</div>" + html[end:])
+
 def product_main(name, h1, secs, theme=None):
     hashes = ", ".join("#" + s[0] for s in secs)
     cls = f' class="theme-{theme}"' if theme else ""
@@ -148,7 +156,10 @@ def write(rel, text):
 def main():
     template = (HERE / "index.html").read_text()
     for folder, name, h1, extras, theme in PRODUCTS:
-        write(f"{folder}/index.html", page(template, "../", name, product_main(name, h1, sections_for(folder, extras), theme)))
+        html = page(template, "../", name, product_main(name, h1, sections_for(folder, extras), theme))
+        if folder == "lief":
+            html = with_sublogo(html, "../img/lief-logo.png", "Lief, part of OneTouch")
+        write(f"{folder}/index.html", html)
         write(f"{folder}.html", redirect(f"{folder}/index.html"))
 
 if __name__ == "__main__":

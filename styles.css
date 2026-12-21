@@ -30,6 +30,12 @@ header{position:relative;z-index:10;background:#fff}
 .bar{height:72px;padding:0 var(--edge);display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);align-items:center;gap:24px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:21px;letter-spacing:-.03em;justify-self:start}
 .logo .lg{height:32px;width:auto;display:block}
+/* Lief page only: the Lief logo beside the OneTouch logo in the header, with a thin divider */
+.brand{display:flex;align-items:center;gap:16px;justify-self:start}
+.brand-sep{width:1px;height:32px;background:var(--line)}
+.sublogo{height:48px;width:auto;display:block}
+@media(max-width:600px){.brand{gap:10px}.brand-sep{height:24px}.sublogo{height:30px}}
+@media(max-width:420px){.brand{gap:8px}.brand .logo .lg{height:22px}.sublogo{height:26px}} /* small phones: both logos shrink so they fit beside Talk to us and the burger */
 .menu{display:flex;height:72px;justify-self:center}
 .menu>button,.menu>a{height:72px;padding:0 18px;display:flex;align-items:center;gap:7px;font-weight:500;font-size:15px;border-bottom:2px solid transparent;margin-bottom:-1px}
 .menu>button:hover,.menu>a:hover{color:var(--ot)}
