@@ -45,7 +45,7 @@ Version 2 applies client feedback and the labels from the "OneTouch nav terminol
 
 ## Prototype notes in the dropdowns (Recommended only)
 
-A small "?" next to the **Platform**, **Who we work with** and **How we help** column headings explains the thinking behind that section. It shows on hover, keyboard focus or tap, wherever those headings appear (every country, and the mobile menu). The wording is in `TIPS` in `script.js`, matched by heading text, so adding a note to another heading is one line there.
+A small "?" next to the **Platform**, **Products** (Children’s care), **Who we work with** and **How we help** column headings explains the thinking behind that section. It shows on hover or keyboard focus, wherever those headings appear in the desktop dropdowns (UK, Ireland and Australia). It is hidden in the mobile menu. The wording is in `TIPS` in `script.js`, matched by heading text, so adding a note to another heading is one line there.
 
 ## Where the content lives (in each script)
 

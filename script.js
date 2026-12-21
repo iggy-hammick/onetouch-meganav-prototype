@@ -49,11 +49,12 @@ const ico=k=>`<svg class="icb" viewBox="0 0 24 24" aria-hidden="true"><path d="$
 const item=x=>{const sm=x.d?`<small>${x.d}</small>`:"";
   return x.i?`<span class="ib${x.mod?" ib-m":""}">${ico(x.i)}</span><span class="tx">${x.t}${sm}</span>`:x.t+sm};
 const L=a=>a.map(x=>typeof x==="string"?`<li><a href="${pageFor(x)}">${x}</a></li>`:x.h?`<li class="lh">${x.h}</li>`:`<li><a href="${pageFor(x.t)}" class="${[x.big?"big":"",x.i?"ia":""].join(" ").trim()}">${item(x)}</a></li>`).join("");
-// Prototype notes: a "?" next to a dropdown column heading explains the thinking behind that section (shown on hover, focus or tap). Matched by heading text, in every dropdown and country.
+// Prototype notes: a "?" next to a dropdown column heading explains the thinking behind that section (shown on hover, focus or click). Matched by heading text, in every dropdown and country. Desktop dropdowns only: hidden in the mobile menu (styles.css).
 const TIPS={
   "Platform":"This is a breakdown and hierarchy of your products and modules. It should illustrate that modules sit within the OneTouch CMS, and Tri.x sits as a standalone product.",
   "Who we work with":"This is the industry vertical identification route. Here we list all of the different business types that you work with.",
-  "How we help":"These are benefit-led needs or requirements."};
+  "How we help":"These are benefit-led needs or requirements.",
+  "Products":"These are the products for children’s care. Lief and Tri.x each sit as standalone products, so neither is shown inside the other."};
 let tipN=0;
 const tip=h=>{if(!TIPS[h])return"";const id="tip-"+(++tipN);return `<span class="tip"><button type="button" class="tip-btn" aria-label="Why ${h} is structured this way" aria-describedby="${id}">?</button><span class="tip-tx" role="tooltip" id="${id}">${TIPS[h]}</span></span>`};
 const head=h=>`<h3>${h}${tip(h)}</h3>`;
